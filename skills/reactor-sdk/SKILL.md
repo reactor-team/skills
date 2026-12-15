@@ -99,4 +99,8 @@ Before shipping Reactor integration code:
 - Python SDK guide: https://docs.reactor.inc/python-guide
 - Model catalog: https://docs.reactor.inc/model-api-reference/overview
 
+## Account state and docs lookups over MCP
+
+When the task needs the developer's live account state (projects, deployments, instances, logs, usage, models, sessions), use **Reactor MCP** (`https://mcp.reactor.inc/mcp`) if it is connected, instead of guessing. For docs lookups, use **Reactor Docs MCP** (`https://docs.reactor.inc/mcp`, installed as `reactor-docs`). Setup: https://docs.reactor.inc/resources/mcp-server
+
 When in doubt, fetch the current model or SDK page — API surfaces drift and this skill may be stale. Verify method names and argument shapes against the live docs, or against the actual installed package version, before writing non-trivial code.
