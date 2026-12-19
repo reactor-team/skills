@@ -15,5 +15,5 @@ Skills follow the [Agent Skills](https://agentskills.io/) format.
 ## Install
 
 ```bash
-npx skills add reactor-team/reactor-skills
+npx skills add reactor-team/skills
 ```
