@@ -1,0 +1,51 @@
+---
+name: reactor-deploy
+description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; or when a deploy returns 402/403/409/429. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
+---
+
+# Deploying a model on Reactor
+
+This skill carries deployment order and failure triage. Use the current documentation for manifest fields, model signatures, CLI commands, flags, and output formats.
+
+## Reference map
+
+- Install, authenticate, scaffold, deploy, and connect a client: https://docs.reactor.inc/deploy/development/quickstart
+- Manifest and configuration fields: https://docs.reactor.inc/deploy/platform/reactor-yaml
+- Model class and generation lifecycle: https://docs.reactor.inc/deploy/development/reactor-app/model-anatomy
+- Current CLI command index: https://docs.reactor.inc/deploy/cli-reference/commands
+- Deployment behavior: https://docs.reactor.inc/deploy/platform/deploy
+- Projects, environments, and staging: https://docs.reactor.inc/deploy/platform/projects
+
+Append `.md` to a documentation URL when a Markdown response is easier to consume. The documentation index is https://docs.reactor.inc/llms.txt.
+
+## Reactor MCP
+
+The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list projects, environments, revisions and instances, read logs, and check usage, GPU capacity and pricing on the person's account. A write, such as scaling a deployment, needs a second call with `confirm: true`, and a connection allows at most 6 writes per 5 minutes. Add `?read_only=true` to the address for a connection that can only read. The person signs in from the agent through the browser, or the agent sends an API key (`rk_...`) as a Bearer header. In Claude Code, run `claude mcp add --transport http reactor https://mcp.reactor.inc/mcp`, then `claude mcp login reactor`. Setup for other agents: https://docs.reactor.inc/resources/mcp-server. Reactor Docs MCP, at https://docs.reactor.inc/mcp and installed as `reactor-docs`, searches the docs only and has no account access.
+
+## Deployment order
+
+1. Confirm that a person has enabled Serve access, remote builds, the deployed-model quota, and accelerator capacity for the account. Authentication alone does not grant these capabilities.
+2. Follow the quickstart in order: install and authenticate before scaffolding, then edit the scaffold, deploy, and test a real session.
+3. Treat the fresh scaffold as the current file layout. Use the manifest reference for configuration; do not recreate legacy split deployment files or require an optional configuration file.
+4. Build on the ordinary model lifecycle in the model-anatomy guide. Implement the per-step generation contract rather than replacing it with a custom frame loop.
+5. Put expensive initialization and warmup in the model's loading phase. Make warmup optional during local iteration so a short edit does not incur the full startup cost.
+6. Treat output track names as public contracts. Rename one only with a client migration.
+7. Validate the manifest, inspect the deployed environment, and open a session. A completed rollout alone does not prove that weights loaded or a client can receive output.
+8. Test staging with a real session before promoting it. Preserve the tested image and weights together during promotion or rollback.
+
+## Failure triage
+
+A missing grant is an account-configuration task, not a reason to rewrite model code or retry in a loop. https://reactor.inc/agents/serve/access lists the exact response body and `quota_type` for each refusal.
+
+- **Serve access denied:** a deployment write refused for disabled Serve access needs Reactor to enable that account. Email [team@reactor.inc](mailto:team@reactor.inc) with the account ID.
+- **Bare forbidden on project creation:** on an account that already has Serve access, treat an unexplained permission refusal as an unset deployed-model quota and ask Reactor to set it.
+- **Model quota exceeded:** remove an unused deployment or request a higher limit. Use the quota name returned by the failure in the request.
+- **Session refused for depleted balance:** add funds at https://reactor.inc/account/billing before retrying session creation.
+- **GPU allocation refused:** choose a region and accelerator covered by the account allocation, or request capacity from https://reactor.inc/serve/analytics.
+- **Deployment exists but sessions cannot start:** check ready instances and accelerator availability, then try a session and read its failure. An allocation can exist while every suitable server is occupied.
+
+Use the account-qualified name the scaffold and current credential establish. Do not turn organization-slug discovery into a manual support step.
+
+## Deployed is not serving
+
+A model loading large weights and a model stuck in a crash loop can look identical from a deployment summary. Read instance state and logs with the CLI or Reactor MCP, then make a client connection. Verify media output and one model command before calling the deployment healthy.
