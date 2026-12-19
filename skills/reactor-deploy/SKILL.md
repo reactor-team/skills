@@ -20,7 +20,7 @@ Append `.md` to a documentation URL when a Markdown response is easier to consum
 
 ## Reactor MCP
 
-The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list projects, environments, revisions and instances, read logs, and check usage, GPU capacity and pricing on the person's account. A write, such as scaling a deployment, needs a second call to confirm it. The person signs in from the agent through the browser, or the agent sends an API key (`rk_...`) as a Bearer header. In Claude Code, run `claude mcp add --transport http reactor https://mcp.reactor.inc/mcp`, then `claude mcp login reactor`. Setup for other agents: https://docs.reactor.inc/resources/mcp-server. Reactor Docs MCP, at https://docs.reactor.inc/mcp, searches the docs only and has no account access.
+The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list projects, environments, revisions and instances, read logs, and check usage, GPU capacity and pricing on the person's account. A write, such as scaling a deployment, needs a second call with `confirm: true`, and a connection allows at most 6 writes per 5 minutes. Add `?read_only=true` to the address for a connection that can only read. The person signs in from the agent through the browser, or the agent sends an API key (`rk_...`) as a Bearer header. In Claude Code, run `claude mcp add --transport http reactor https://mcp.reactor.inc/mcp`, then `claude mcp login reactor`. Setup for other agents: https://docs.reactor.inc/resources/mcp-server. Reactor Docs MCP, at https://docs.reactor.inc/mcp and installed as `reactor-docs`, searches the docs only and has no account access.
 
 ## Deployment order
 

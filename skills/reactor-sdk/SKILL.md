@@ -21,7 +21,7 @@ Use the current documentation for every package name, method, argument, event, e
 
 For a frontend and backend in different languages, read both language guides and the authentication guide. Do not transliterate SDK calls or error handling between languages.
 
-Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list models and sessions and check usage and pricing on the person's account. Setup: https://docs.reactor.inc/resources/mcp-server.
+Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list models and sessions and check usage and pricing on the person's account. Reactor Docs MCP, at https://docs.reactor.inc/mcp and installed as `reactor-docs`, searches these docs only and has no account access. Setup: https://docs.reactor.inc/resources/mcp-server.
 
 ## Integration order
 
