@@ -1,0 +1,14 @@
+{
+  "name": "reactor",
+  "version": "0.1.0",
+  "description": "Generate video clips, run and inspect your Reactor deployments, and build apps with Reactor's real-time video and world models.",
+  "author": { "name": "Reactor", "url": "https://www.reactor.inc" },
+  "homepage": "https://docs.reactor.inc/resources/mcp-server",
+  "repository": "https://github.com/reactor-team/skills",
+  "icon": "./assets/reactor.jpg",
+  "documentationUrl": "https://docs.reactor.inc/resources/mcp-server",
+  "supportUrl": "https://docs.reactor.inc/resources/support",
+  "privacyPolicyUrl": "https://www.reactor.inc/legal/privacy",
+  "termsOfServiceUrl": "https://www.reactor.inc/legal/terms",
+  "keywords": ["reactor", "video", "world models", "mcp"]
+}

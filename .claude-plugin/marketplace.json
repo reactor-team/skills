@@ -1,0 +1,12 @@
+{
+  "name": "reactor",
+  "description": "The Reactor plugin: Reactor MCP, Reactor Docs MCP, and skills for Reactor models.",
+  "owner": { "name": "Reactor", "url": "https://www.reactor.inc" },
+  "plugins": [
+    {
+      "name": "reactor",
+      "source": "./",
+      "description": "Generate video clips, run your Reactor deployments, and build apps with Reactor models."
+    }
+  ]
+}

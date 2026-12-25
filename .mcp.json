@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "reactor": { "type": "http", "url": "https://mcp.reactor.inc/mcp" },
+    "reactor-docs": { "type": "http", "url": "https://docs.reactor.inc/mcp" }
+  }
+}
