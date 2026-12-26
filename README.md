@@ -34,16 +34,14 @@ codex plugin marketplace add reactor-team/skills
 codex plugin add reactor@reactor
 ```
 
+The plugin has two sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Keep the two the same, and raise `version` in both `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
+
 ### Reactor MCP only
 
-`install.sh` adds Reactor MCP to Claude Code, Codex and VS Code, if they are on your computer. It uses the command of each client, edits no config file, and asks for no key. To see the commands first, add `--dry-run`.
-
-```bash
-git clone https://github.com/reactor-team/skills.git && ./skills/install.sh
-```
+To add Reactor MCP without the skills, use the command for your client on [Reactor MCP](https://docs.reactor.inc/resources/mcp-server).
 
 ### Skills only
 
 ```bash
-npx skills add reactor-team/reactor-skills
+npx skills add reactor-team/skills
 ```

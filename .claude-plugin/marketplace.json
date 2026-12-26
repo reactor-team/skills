@@ -5,8 +5,7 @@
   "plugins": [
     {
       "name": "reactor",
-      "source": "./",
-      "description": "Generate video clips, run your Reactor deployments, and build apps with Reactor models."
+      "source": "./"
     }
   ]
 }

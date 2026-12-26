@@ -6,6 +6,5 @@
   "author": { "name": "Reactor", "url": "https://www.reactor.inc" },
   "homepage": "https://docs.reactor.inc/resources/mcp-server",
   "repository": "https://github.com/reactor-team/skills",
-  "logo": "./assets/reactor.jpg",
   "keywords": ["reactor", "video", "world models", "mcp"]
 }

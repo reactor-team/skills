@@ -16,8 +16,9 @@ connect Reactor and choose **Read and write**. Never ask for an API key in chat.
    sound only where the user left them open. If a prompt skill for that model is installed, use it.
 4. **Add files, if any.** Call `files_create`. For a local file, upload it to the `upload_url` that
    comes back, then use the `file_id`.
-5. **Start it.** Call `generations_create`. The clips start at once. Put up to three variations in
-   one call.
+5. **Start it.** Call `generations_create`. The clips start at once, so say the model's hourly price
+   from `generation_models` as you start. If the user asked for more than one clip, put up to three
+   in one call.
 6. **Get the result.** If the chat shows a card with the clip, stop: it updates by itself. Otherwise
    call `generations_get` with `wait_seconds` until the clip is done, and give the user the link. Say
    that it works for a few minutes and that files are kept for 48 hours.
