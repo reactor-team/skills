@@ -34,7 +34,7 @@ codex plugin marketplace add reactor-team/skills
 codex plugin add reactor@reactor
 ```
 
-The plugin has two sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Keep the two the same, and raise `version` in both `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
+The plugin has two sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Keep `name`, `version`, `description`, `author`, `homepage`, `repository`, `keywords` and the two server URLs the same in both, and raise `version` in both `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
 
 ### Reactor MCP only
 
