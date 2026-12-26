@@ -16,15 +16,14 @@ connect Reactor and choose **Read and write**. Never ask for an API key in chat.
    sound only where the user left them open. If a prompt skill for that model is installed, use it.
 4. **Add files, if any.** Call `files_create`. For a local file, upload it to the `upload_url` that
    comes back, then use the `file_id`.
-5. **Start it.** Call `generations_create`. The first call returns a plan with the price. Show the
-   plan and wait for the user to agree to it. Then send the same call with `confirm` and the
-   `approval_token`. Put up to three variations in one call, so the user approves once.
+5. **Start it.** Call `generations_create`. The clips start at once. Put up to three variations in
+   one call.
 6. **Get the result.** If the chat shows a card with the clip, stop: it updates by itself. Otherwise
    call `generations_get` with `wait_seconds` until the clip is done, and give the user the link. Say
    that it works for a few minutes and that files are kept for 48 hours.
 
 ## Rules
 
-- A clip spends credits. Never start one that the user did not agree to.
+- A clip spends credits. Start only the clips that the user asked for.
 - If a clip's status is `unknown`, do not send it again. It may be running.
 - If a clip fails, give the reason. Suggest a change, and ask before you try again.
