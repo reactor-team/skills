@@ -49,7 +49,7 @@ The script writes `dist/reactor-openai-<version>.zip` with `plugin.json`, `skill
 * The listing text, the icons, the review cases and the release notes are in `plugin.json` under `extensions["com.openai"]`.
 * `openai/mcp.json` has only Reactor MCP, with its sign-in settings. OpenAI connects one MCP server for each plugin. The sign-in settings are in this file and not in `mcp.json`, because the Agent Plugins schema does not permit them on a server.
 * Each tool name in a review case must be a tool that Reactor MCP has. When a tool changes, change the cases.
-* Do not put a test account, a password or reviewer instructions in the package. You enter those in the portal.
+* Do not put a test account, a password or reviewer instructions in the package. You enter those in the portal. The script stops when `plugin.json` has a `test_credentials` or `reviewer_instructions` field, and `scripts/test-build-openai-zip.sh` checks that it does.
 
 ### Reactor MCP only
 

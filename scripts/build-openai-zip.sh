@@ -38,7 +38,8 @@ jq -e '
        | all(.description and .prompt and .tools_triggered and .expected_behavior))
   and ($o.review.test_cases.negative | all(.description and .prompt))
   and ($o.publication.release_notes | length) > 0
-  and ([.. | objects | keys[]] | index("test_credentials", "reviewer_instructions") | not)
+  and ([.. | objects | keys[]]
+       | any(. == "test_credentials" or . == "reviewer_instructions") | not)
 ' plugin.json >/dev/null || fail "plugin.json does not meet the OpenAI listing rules"
 
 [ "$(jq '.mcpServers | length' openai/mcp.json)" = 1 ] ||
