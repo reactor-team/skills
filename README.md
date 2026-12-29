@@ -45,3 +45,7 @@ To add Reactor MCP without the skills, use the command for your client on [React
 ```bash
 npx skills add reactor-team/skills
 ```
+
+## License
+
+The skills and the plugin files in this repository are under the [Apache License 2.0](./LICENSE).
