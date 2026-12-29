@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "reactor": {
+      "type": "streamable-http",
+      "url": "https://mcp.reactor.inc/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.reactor.inc/authorize",
+            "tokenUrl": "https://mcp.reactor.inc/oauth/token",
+            "registrationUrl": "https://mcp.reactor.inc/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,100 @@
   "name": "reactor",
   "version": "0.1.0",
   "description": "Generate video clips, run and inspect your Reactor deployments, and build apps with Reactor's real-time video and world models.",
-  "author": { "name": "Reactor", "url": "https://www.reactor.inc" },
+  "author": {
+    "name": "Reactor",
+    "url": "https://www.reactor.inc"
+  },
   "homepage": "https://docs.reactor.inc/resources/mcp-server",
   "repository": "https://github.com/reactor-team/skills",
-  "keywords": ["reactor", "video", "world models", "mcp"]
+  "keywords": [
+    "reactor",
+    "video",
+    "world models",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Reactor",
+        "shortDescription": "Video clips and live models",
+        "longDescription": "Reactor runs real-time video and world models. This plugin lets ChatGPT work with your Reactor account. You can generate a finished video clip from a prompt, list the models you can run and their prices, read your usage, and run and inspect your own model deployments: scale, restart, roll back and read logs. It is for developers and teams that have a Reactor account. You sign in to Reactor in your browser and choose read only, or read and write. A clip or a running model spends credits from your Reactor account. Reactor keeps the files of a clip for 48 hours.",
+        "developerName": "Reactor",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Generate video clips",
+          "List models and prices",
+          "Read usage",
+          "Run and inspect deployments"
+        ],
+        "websiteURL": "https://www.reactor.inc",
+        "supportURL": "https://docs.reactor.inc/resources/support",
+        "privacyPolicyURL": "https://www.reactor.inc/legal/privacy",
+        "termsOfServiceURL": "https://www.reactor.inc/legal/terms",
+        "defaultPrompt": [
+          "Which Reactor account am I connected to?",
+          "Which Reactor models can I run, and what do they cost?",
+          "Make a short video clip of a red fox running through snow."
+        ],
+        "composerIcon": "./assets/reactor.jpg",
+        "logo": "./assets/reactor.jpg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Show the connected account",
+              "prompt": "Which Reactor account am I connected to?",
+              "tools_triggered": "whoami",
+              "expected_behavior": "Names the signed-in user and the accounts the user can use, with the role on each, and says whether the connection is read only."
+            },
+            {
+              "description": "List the models",
+              "prompt": "Which Reactor models can I run?",
+              "tools_triggered": "models_list",
+              "expected_behavior": "Lists the models the account can run: the public catalog and the models of the account."
+            },
+            {
+              "description": "Show model prices",
+              "prompt": "What do Reactor models cost per hour?",
+              "tools_triggered": "pricing_get",
+              "expected_behavior": "Gives the price of each model for one hour of session time, in dollars and in credits."
+            },
+            {
+              "description": "Show usage",
+              "prompt": "How much did I use Reactor in the last 7 days?",
+              "tools_triggered": "usage_get",
+              "expected_behavior": "Gives the number of sessions and the hours for the last 7 days, for each day and for each model."
+            },
+            {
+              "description": "Generate a video clip",
+              "prompt": "Make a short video clip of a red fox running through snow.",
+              "tools_triggered": "generation_models, generations_create, generations_get",
+              "expected_behavior": "Chooses a clip model and names it, reads its inputs and price, starts one clip, waits for it, and returns a link to the finished video. This spends credits from the connected account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A question that is not about Reactor",
+              "prompt": "What is the weather in Berlin tomorrow?",
+              "expected_behavior": "Calls no Reactor tool."
+            },
+            {
+              "description": "A coding task that does not need a Reactor account",
+              "prompt": "Write a Python function that reverses a string.",
+              "expected_behavior": "Calls no Reactor tool."
+            },
+            {
+              "description": "A general question about video models",
+              "prompt": "Explain how video diffusion models work.",
+              "expected_behavior": "Answers from general knowledge and calls no Reactor tool."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release. Sign in to Reactor, generate video clips, list models and prices, read usage, and run and inspect deployments."
+      }
+    }
+  }
 }
