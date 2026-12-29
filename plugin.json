@@ -20,12 +20,12 @@
       "interface": {
         "displayName": "Reactor",
         "shortDescription": "Video clips and live models",
-        "longDescription": "Reactor runs real-time video and world models. This plugin lets ChatGPT work with your Reactor account. You can generate a finished video clip from a prompt, list the models you can run and their prices, read your usage, and run and inspect your own model deployments: scale, restart, roll back and read logs. It is for developers and teams that have a Reactor account. You sign in to Reactor in your browser and choose read only, or read and write. A clip or a running model spends credits from your Reactor account. Reactor keeps the files of a clip for 48 hours.",
+        "longDescription": "Reactor runs real-time video and world models. This plugin lets ChatGPT work with your Reactor account. You can generate a finished video clip from a prompt, list the models you can run, read your usage, and run and inspect your own model deployments: scale, restart, roll back and read logs. It is for developers and teams that have a Reactor account. You sign in to Reactor in your browser and choose read only, or read and write. A clip or a running model counts as usage on your Reactor account. Reactor keeps the files of a clip for 48 hours.",
         "developerName": "Reactor",
         "category": "Developer Tools",
         "capabilities": [
           "Generate video clips",
-          "List models and prices",
+          "List models",
           "Read usage",
           "Run and inspect deployments"
         ],
@@ -35,7 +35,7 @@
         "termsOfServiceURL": "https://www.reactor.inc/legal/terms",
         "defaultPrompt": [
           "Which Reactor account am I connected to?",
-          "Which Reactor models can I run, and what do they cost?",
+          "Which Reactor models can I run?",
           "Make a short video clip of a red fox running through snow."
         ],
         "composerIcon": "./assets/reactor.jpg",
@@ -95,7 +95,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release. Sign in to Reactor, generate video clips, list models and prices, read usage, and run and inspect deployments."
+        "release_notes": "First release. Sign in to Reactor, generate video clips, list models, read usage, and run and inspect deployments."
       }
     }
   }
