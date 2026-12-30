@@ -12,7 +12,7 @@ Skills and a plugin that teach a coding agent to work with [Reactor](https://www
 | "Deploy my model to Reactor and tell me why the build failed." | [`reactor-deploy`](./skills/reactor-deploy) |
 | "Get a first action chunk from a hosted robot policy." | [`reactor-robotics`](./skills/reactor-robotics) |
 
-`reactor-prompts` works for every model in the [Reactor docs](https://docs.reactor.inc/model-api-reference/overview), because it reads the prompt guide of the model you name. Two models also have a skill of their own with more depth: [`helios-prompts`](./skills/helios-prompts) and [`lingbot-world-2-prompts`](./skills/lingbot-world-2-prompts).
+`reactor-prompts` works for every model in the [Reactor docs](https://docs.reactor.inc/model-api-reference/overview), because it reads the prompt guide of the model you name.
 
 The skills hold the order of the steps and the mistakes to avoid. They read model names, SDK versions, commands and prices from the docs when you use them, so a new model or SDK release needs no new skill.
 

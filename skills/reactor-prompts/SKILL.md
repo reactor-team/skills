@@ -1,6 +1,6 @@
 ---
 name: reactor-prompts
-description: Write prompts for any model on Reactor, for a video clip, a live video session, a world model or an avatar. Use when the user asks for a prompt, a prompt sequence, a scene, a persona or better results from a Reactor model, or names a model from docs.reactor.inc. Reads that model's own prompt guide from the Reactor docs before it writes. If a skill for that one model is installed, such as helios-prompts or lingbot-world-2-prompts, use that skill.
+description: Write prompts for any model on Reactor, for a video clip, a live video session, a world model or an avatar. Use when the user asks for a prompt, a prompt sequence, a scene, a persona or better results from a Reactor model, or names a model from docs.reactor.inc. Reads that model's own prompt guide from the Reactor docs before it writes.
 ---
 
 # Prompts for Reactor models
@@ -46,11 +46,34 @@ or the list of things the model cannot do.
   it tells you not to use.
 - Use the guide's nearest example for the shape of the prompt, not for its content.
 - When the model takes more than one prompt (a start and follow-ups, shots, scenes, key actions),
-  plan the full sequence first. Keep a list of what stays the same (subject, place, camera, light,
-  style) and what changed after each step, and check each new prompt against that list.
+  plan the full sequence first, as the next section says.
 - When the model takes other inputs (a reference image, a persona, a greeting, a voice), write or
   choose them as the guide says. They are part of the prompt.
 - If the user gave a finished prompt and asked only to run it, do not rewrite it.
+
+## A sequence of prompts
+
+Plan the full sequence before you write the first prompt.
+
+1. Choose one arc:
+   - **The environment changes:** a calm scene, the environment starts to act, the subject
+     responds, the peak, the settled scene.
+   - **An object changes or is revealed:** the first state, a visible change, the reveal, a
+     reaction, the new stable state.
+   - **The intensity grows:** a baseline, the first instance, more or stronger, the peak, a held
+     effect or an end.
+   - **A character acts:** rest, preparation, the main action, the result, the settle.
+2. Outline the arc in four or five prompts, unless the guide gives a different number: set the
+   scene, make one change at a time, reach the payoff, and settle. Add a step only when it has a
+   visible change of its own.
+3. Keep a state list beside the outline: the subject, the place, the camera, the light, the style,
+   the important objects, and the condition of each object after every prompt. Check each new
+   prompt against the full list, not only against the prompt before it. A later prompt must not
+   bring back a candle that went out or a prop that was removed.
+4. Give each change a visible cause. An object does not appear only because the next prompt needs
+   it.
+5. If a rendered take has drifted, do not add corrective words to the same history. Go back to a
+   good point, as the model's guide says, and take a different direction.
 
 ## 4. Give the result
 
