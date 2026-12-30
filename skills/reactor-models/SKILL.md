@@ -36,9 +36,10 @@ Ask only for what changes the choice and the user did not say:
 - If the top of the overview page says that the model is retired, remove it from the list.
 - For a clip, call `generation_models` with `model` for the input fields and their limits, or read
   https://docs.reactor.inc/generations/model-inputs.md.
-- For the price, call `pricing_get`. Without Reactor MCP, read
-  https://docs.reactor.inc/resources/billing.md, which also names an address that gives the
-  current prices with no sign-in.
+- For the price, call `pricing_get`. Without Reactor MCP, read https://api.reactor.inc/pricing,
+  which gives the current price of each public model with no sign-in.
+  https://docs.reactor.inc/resources/billing.md says how to read it and when billing starts and
+  stops. The price is not on the model's docs page.
 - Call `capacity_get` only when the user asks where a model can run or which GPU it needs.
 
 ## 4. Recommend
