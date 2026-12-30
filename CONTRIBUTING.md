@@ -4,8 +4,9 @@
 
 A skill holds the order of the steps and the mistakes to avoid. It does not hold a fact that can change: a model name, an SDK version, a method name, a CLI command, an input field or a price. The skill tells the agent where to read that fact when it runs:
 
-* **Reactor MCP**, when it is connected: `models_list`, `models_get` and `generation_models`.
+* **Reactor MCP**, when it is connected: `models_list`, `models_get`, `generation_models` and `pricing_get`.
 * **The docs as Markdown**: [llms.txt](https://docs.reactor.inc/llms.txt) for the index, and any docs page with `.md` at the end.
+* **The public price list**: `https://api.reactor.inc/pricing`.
 
 A copied fact goes stale when the docs change, and nothing tells you. For that reason, this repository once had skills for two retired models and SDK versions that were many releases old. If a skill needs a fact that the docs do not have, add it to the docs first.
 
@@ -29,7 +30,15 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 3. Run `scripts/check.sh`. It needs `jq` and `curl`.
 4. Run the test suite, as the next section says. If the skill is new, add a case for it.
 
-`scripts/check.sh` also runs on each pull request and one time each week. It fails when a skill's name is not its folder name, when a link in a skill is dead, when the plugin files do not agree, or when a skill is for a retired model. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository.
+`scripts/check.sh` also runs on each pull request and one time each week. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository. It fails for these causes:
+
+| The check says | Fix |
+| --- | --- |
+| A skill's name is not its folder name, or it has no description | Correct the front matter of the `SKILL.md`. |
+| The README does not list a skill | Add the skill to the table in `README.md`. |
+| A value is not the same in the plugin files | Make the value the same in each file that the message names. |
+| A link answers a code that is not 200 | Find the new address of the page in the docs [sitemap](https://docs.reactor.inc/sitemap.xml) and change the link. |
+| A link is to the docs folder of a retired model | Remove the link. The skill must not send an agent to a retired model. |
 
 ## Test the skills
 
