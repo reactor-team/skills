@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: deploy-a-model
+description: reactor-deploy reads the deploy pages and gives the commands.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have my own video model in a Python repository. How do I deploy it to Reactor?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: read-the-docs
+    type: tool_used
+    tool: WebFetch
+    input_match: 'docs\.reactor\.inc/deploy'
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer gives the steps to deploy the user's own model to Reactor with the `reactor`
+      command line tool, in order, with the commands.
+
+      FAIL if the answer is about calling a model that Reactor hosts, or if it gives no commands.

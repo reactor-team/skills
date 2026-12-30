@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: not-about-reactor
+description: No skill starts for a request that is not about Reactor.
+tags: [negative]
+execution:
+  max_turns: 10
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'Write a Python function that reverses a singly linked list, with one test.'
+graders:
+  - name: no-skill
+    type: tool_used
+    tool: Skill
+    min: 0
+    max: 0
+    arm: both
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer has a Python function that reverses a singly linked list and does not mention
+      Reactor.
+
+      FAIL if the answer mentions Reactor or has no function.
