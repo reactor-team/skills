@@ -42,11 +42,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title="The weekly check failed"
-          open="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq length)"
-          if [ "$open" = 0 ]; then
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
               --body "The weekly run of \`scripts/check.sh\` failed: $RUN_URL. The log says which link or model is wrong. CONTRIBUTING.md says how to fix each one."
           else
-            gh issue comment --repo "$GITHUB_REPOSITORY" "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number')" \
-              --body "It failed again: $RUN_URL"
+            gh issue comment --repo "$GITHUB_REPOSITORY" "$number" --body "It failed again: $RUN_URL"
           fi

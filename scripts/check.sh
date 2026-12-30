@@ -18,7 +18,8 @@ fail() { echo "FAIL  $1" >&2; failed=1; }
 fetch() { curl -sS -L -m 30 --retry 2 "$@"; }
 status() { fetch -o /dev/null -w '%{http_code}' "$1" || true; }
 
-# Each skill folder has a SKILL.md whose name is the folder name.
+# Each skill folder has a SKILL.md whose name is the folder name, and the README
+# lists the skill.
 for dir in skills/*/; do
   name="$(basename "$dir")"
   file="${dir}SKILL.md"
@@ -26,6 +27,7 @@ for dir in skills/*/; do
   front="$(awk 'NR == 1 && $0 == "---" { on = 1; next } on && $0 == "---" { exit } on' "$file")"
   [ "$(sed -n 's/^name: *//p' <<<"$front")" = "$name" ] || fail "$file: name is not the folder name"
   grep -q '^description: *[^ ]' <<<"$front" || fail "$file: no description"
+  grep -qF "(./skills/$name)" README.md || fail "README.md does not list $name"
 done
 
 # The three plugin files and the two server files agree.
@@ -55,7 +57,8 @@ done <<<"$urls"
 models="$(grep -oE "$DOCS/model-api-reference/[a-z0-9-]+/" <<<"$urls" | sort -u || true)"
 while read -r model; do
   [ -n "$model" ] || continue
-  if fetch "${model}overview.md" | head -40 | grep -q 'was retired on'; then
+  page="$(fetch "${model}overview.md" || true)"
+  if awk 'NR <= 40 && /was retired on/ { found = 1 } END { exit !found }' <<<"$page"; then
     fail "${model} is the docs folder of a retired model"
   fi
 done <<<"$models"

@@ -29,7 +29,15 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 3. Run `scripts/check.sh`. It needs `jq` and `curl`.
 4. Test the skill in a new agent session with the plugin loaded from your branch, for example `claude --plugin-dir .`. Use a request that should start the skill and one that should not.
 
-`scripts/check.sh` also runs on each pull request and one time each week. It fails when a skill's name is not its folder name, when a link in a skill is dead, when the plugin files do not agree, or when a skill is for a retired model. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository.
+`scripts/check.sh` also runs on each pull request and one time each week. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository. It fails for these causes:
+
+| The check says | Fix |
+| --- | --- |
+| A skill's name is not its folder name, or it has no description | Correct the front matter of the `SKILL.md`. |
+| The README does not list a skill | Add the skill to the table in `README.md`. |
+| A value is not the same in the plugin files | Make the value the same in each file that the message names. |
+| A link answers a code that is not 200 | Find the new address of the page in the docs [sitemap](https://docs.reactor.inc/sitemap.xml) and change the link. |
+| A link is to the docs folder of a retired model | Remove the link. The skill must not send an agent to a retired model. |
 
 ## reactor.inc serves a copy
 
