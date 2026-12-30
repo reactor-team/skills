@@ -20,13 +20,16 @@ There is one skill for each product in the docs, named by the task:
 | Serve Models | `reactor-deploy` |
 | Robotics | `reactor-robotics` |
 
-`helios-prompts` and `lingbot-world-2-prompts` are extras for one model each. A new model needs no skill, because `reactor-prompts` reads its prompt guide from the docs. Add a skill for one model only when a side-by-side test shows that it gives better results than `reactor-prompts` does, and link the model's docs pages from it.
+`helios-prompts` and `lingbot-world-2-prompts` are extras for one model each. A new model needs no skill, because `reactor-prompts` reads its prompt guide from the docs. Add a skill for one model only when a side-by-side test shows that it gives better results than `reactor-prompts` does, and link the model's docs pages from it so that the check can see when the model is retired.
 
 ## Add or change a skill
 
 1. Put it in `skills/<name>/SKILL.md`. The `name` in the front matter must be the folder name.
 2. Write the `description` for the agent that chooses a skill: what the skill does, when to use it, and when not to.
-3. Test the skill in a new agent session with the plugin loaded from your branch, for example `claude --plugin-dir .`. Use a request that should start the skill and one that should not.
+3. Run `scripts/check.sh`. It needs `jq` and `curl`.
+4. Test the skill in a new agent session with the plugin loaded from your branch, for example `claude --plugin-dir .`. Use a request that should start the skill and one that should not.
+
+`scripts/check.sh` also runs on each pull request and one time each week. It fails when a skill's name is not its folder name, when a link in a skill is dead, when the plugin files do not agree, or when a skill is for a retired model. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository.
 
 ## reactor.inc serves a copy
 
