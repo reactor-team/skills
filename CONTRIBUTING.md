@@ -20,7 +20,7 @@ There is one skill for each product in the docs, named by the task:
 | Serve Models | `reactor-deploy` |
 | Robotics | `reactor-robotics` |
 
-`helios-prompts` and `lingbot-world-2-prompts` are extras for one model each. A new model needs no skill, because `reactor-prompts` reads its prompt guide from the docs. Add a skill for one model only when a side-by-side test shows that it gives better results than `reactor-prompts` does, and link the model's docs pages from it so that the check can see when the model is retired.
+A new model needs no skill, because `reactor-prompts` reads its prompt guide from the docs. Do not add a skill for one model. If a model's prompt guide does not have what an agent needs, add it to the guide in the docs.
 
 ## Add or change a skill
 
@@ -33,7 +33,7 @@ There is one skill for each product in the docs, named by the task:
 
 ## reactor.inc serves a copy
 
-`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk`, `reactor-deploy` and `helios-prompts` from the `reactor-webapp` repository. This repository is the source. After a change to one of those three skills merges here, copy the `SKILL.md` to `public/.well-known/agent-skills/<name>/` in `reactor-webapp`.
+`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk` and `reactor-deploy` from the `reactor-webapp` repository. This repository is the source. After a change to one of those two skills merges here, copy the `SKILL.md` to `public/.well-known/agent-skills/<name>/` in `reactor-webapp`.
 
 ## The plugin files
 
