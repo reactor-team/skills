@@ -1,15 +1,20 @@
 # Reactor Skills
 
-Skills follow the [Agent Skills](https://agentskills.io/) format.
+Skills and a plugin that teach a coding agent to work with [Reactor](https://www.reactor.inc): generate video clips, write prompts for the models, build apps, deploy your own models, and run robot policies. The skills follow the [Agent Skills](https://agentskills.io/) format.
 
-## About
+## What you can ask for
 
-* [`skills/helios-prompts`](./skills/helios-prompts) - Craft effective prompts for Helios video generation
-* [`skills/lingbot-world-2-prompts`](./skills/lingbot-world-2-prompts) - Turn a scene idea into LingBot-World 2 session prompts (base prompt + action slots + seed image)
-* [`skills/reactor-sdk`](./skills/reactor-sdk) - Build real-time video AI apps with the Reactor JS and Python SDKs
-* [`skills/reactor-deploy`](./skills/reactor-deploy) - Deploy your own model on Reactor and serve it to end users
-* [`skills/generate-clip`](./skills/generate-clip) - Generate a finished video clip through Reactor MCP
-* More coming soon as we approach public beta
+| Ask your agent | Skill |
+| --- | --- |
+| "Make a 5-second clip of a red fox running through snow." | [`generate-clip`](./skills/generate-clip) |
+| "Write the prompts for a live video of a storm that comes in over a harbor." | [`reactor-prompts`](./skills/reactor-prompts) |
+| "Build a Next.js app that streams a Reactor video model and lets me type prompts." | [`reactor-sdk`](./skills/reactor-sdk) |
+| "Deploy my model to Reactor and tell me why the build failed." | [`reactor-deploy`](./skills/reactor-deploy) |
+| "Get a first action chunk from a hosted robot policy." | [`reactor-robotics`](./skills/reactor-robotics) |
+
+`reactor-prompts` works for every model in the [Reactor docs](https://docs.reactor.inc/model-api-reference/overview), because it reads the prompt guide of the model you name.
+
+The skills hold the order of the steps and the mistakes to avoid. They read model names, SDK versions, commands and prices from the docs when you use them, so a new model or SDK release needs no new skill.
 
 ## Install
 
@@ -33,36 +38,21 @@ codex plugin marketplace add reactor-team/skills
 codex plugin add reactor@reactor
 ```
 
-The plugin has three sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Cursor reads `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`. Keep `name`, `version`, `description`, `author`, `keywords` and the two server URLs the same in all of them, keep `homepage` and `repository` the same where a file has them, and raise `version` in the three `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
-
-### ChatGPT plugin package
-
-OpenAI lists a plugin from a ZIP that you upload to its plugin portal. To build the ZIP, you need `jq` and `zip`:
-
-```bash
-scripts/build-openai-zip.sh
-```
-
-The script writes `dist/reactor-openai-<version>.zip` with `plugin.json`, `skills/`, `assets/` and `openai/mcp.json` as `mcp.json`. It stops when a listing field is over OpenAI's limit or when the review cases are not five positive and three negative.
-
-* The listing text, the icons, the review cases and the release notes are in `plugin.json` under `extensions["com.openai"]`.
-* `openai/mcp.json` has only Reactor MCP, with its sign-in settings. OpenAI connects one MCP server for each plugin. The sign-in settings are in this file and not in `mcp.json`, because the Agent Plugins schema does not permit them on a server.
-* Each tool name in a review case must be a tool that Reactor MCP has. When a tool changes, change the cases.
-* Do not put a test account, a password or reviewer instructions in the package. You enter those in the portal. The script stops when `plugin.json` has a `test_credentials` or `reviewer_instructions` field, and `scripts/test-build-openai-zip.sh` checks that it does.
-
-### MCP registry
-
-`server.json` describes Reactor MCP for the [MCP registry](https://registry.modelcontextprotocol.io). To publish it, raise `version` in `server.json`, merge the change, then run the **Publish to the MCP registry** workflow on `main`. The registry accepts each version one time, and a published version cannot change. The workflow signs in with the GitHub identity of the run, so there is no key to keep.
-
-### Reactor MCP only
-
-To add Reactor MCP without the skills, use the command for your client on [Reactor MCP](https://docs.reactor.inc/resources/mcp-server).
-
 ### Skills only
 
 ```bash
 npx skills add reactor-team/skills
 ```
+
+The skills work without the MCP servers. They then read the public docs, and `generate-clip` cannot run.
+
+### Reactor MCP only
+
+To add Reactor MCP without the skills, use the command for your client on [Reactor MCP](https://docs.reactor.inc/resources/mcp-server).
+
+## Contribute
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) has the rule for what a skill can contain, how to add a skill, and how to release the plugin.
 
 ## License
 
