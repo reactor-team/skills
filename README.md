@@ -1,11 +1,12 @@
 # Reactor Skills
 
-Skills and a plugin that teach a coding agent to work with [Reactor](https://www.reactor.inc): generate video clips, write prompts for the models, build apps, deploy your own models, and run robot policies. The skills follow the [Agent Skills](https://agentskills.io/) format.
+Skills and a plugin that teach a coding agent to work with [Reactor](https://www.reactor.inc): choose a model, generate video clips, write prompts for the models, build apps, deploy your own models, and run robot policies. The skills follow the [Agent Skills](https://agentskills.io/) format.
 
 ## What you can ask for
 
 | Ask your agent | Skill |
 | --- | --- |
+| "Which Reactor model do I use for an avatar that talks, and what does it cost?" | [`reactor-models`](./skills/reactor-models) |
 | "Make a 5-second clip of a red fox running through snow." | [`generate-clip`](./skills/generate-clip) |
 | "Write the prompts for a live video of a storm that comes in over a harbor." | [`reactor-prompts`](./skills/reactor-prompts) |
 | "Build a Next.js app that streams a Reactor video model and lets me type prompts." | [`reactor-sdk`](./skills/reactor-sdk) |

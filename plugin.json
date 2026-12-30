@@ -96,7 +96,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds skills to write prompts for any Reactor model, to deploy a model and to run robot policies. The Reactor SDK skill now reads the current docs. The prompt skill replaces the skills for single models."
+        "release_notes": "Adds skills to choose a Reactor model, to write prompts for any Reactor model, to deploy a model and to run robot policies. The Reactor SDK skill now reads the current docs. The prompt skill replaces the skills for single models."
       }
     }
   }

@@ -16,7 +16,7 @@ There is one skill for each product in the docs, named by the task:
 | Docs product | Skill |
 | --- | --- |
 | Build Apps | `reactor-sdk` |
-| Model APIs | `reactor-prompts`, and `generate-clip` for clips |
+| Model APIs | `reactor-models` to choose a model, `reactor-prompts`, and `generate-clip` for clips |
 | Serve Models | `reactor-deploy` |
 | Robotics | `reactor-robotics` |
 
