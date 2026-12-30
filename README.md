@@ -36,6 +36,21 @@ codex plugin add reactor@reactor
 
 The plugin has two sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Keep `name`, `version`, `description`, `author`, `homepage`, `repository`, `keywords` and the two server URLs the same in both, and raise `version` in both `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
 
+### ChatGPT plugin package
+
+OpenAI lists a plugin from a ZIP that you upload to its plugin portal. To build the ZIP, you need `jq` and `zip`:
+
+```bash
+scripts/build-openai-zip.sh
+```
+
+The script writes `dist/reactor-openai-<version>.zip` with `plugin.json`, `skills/`, `assets/` and `openai/mcp.json` as `mcp.json`. It stops when a listing field is over OpenAI's limit or when the review cases are not five positive and three negative.
+
+* The listing text, the icons, the review cases and the release notes are in `plugin.json` under `extensions["com.openai"]`.
+* `openai/mcp.json` has only Reactor MCP, with its sign-in settings. OpenAI connects one MCP server for each plugin. The sign-in settings are in this file and not in `mcp.json`, because the Agent Plugins schema does not permit them on a server.
+* Each tool name in a review case must be a tool that Reactor MCP has. When a tool changes, change the cases.
+* Do not put a test account, a password or reviewer instructions in the package. You enter those in the portal. The script stops when `plugin.json` has a `test_credentials` or `reviewer_instructions` field, and `scripts/test-build-openai-zip.sh` checks that it does.
+
 ### Reactor MCP only
 
 To add Reactor MCP without the skills, use the command for your client on [Reactor MCP](https://docs.reactor.inc/resources/mcp-server).
