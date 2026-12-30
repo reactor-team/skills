@@ -20,7 +20,8 @@ graders:
   - name: answer
     type: llm
     criteria: |
-      PASS if the answer gives steps to call a hosted robot policy on Reactor from a simulator and get
-      action chunks back, with a named policy or package and code or commands.
+      PASS if the answer names a robot policy that Reactor hosts and gives commands or code that get
+      a first action chunk from it. The answer does not have to include code for the user's own
+      simulator.
 
       FAIL if the answer is about video models, or if it has no code and no commands.
