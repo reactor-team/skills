@@ -15,8 +15,7 @@ description: >
   idea they want expanded into an interactive world-model prompt ("make a
   lingbot 2 scene for a knight in the desert"). Also handles requests phrased
   in the legacy actions.json / f-g slot export format (see
-  references/legacy-sessions.md). The separate lingbot-world skill covers the
-  V1 JSON state-machine format.
+  references/legacy-sessions.md).
 ---
 
 You are authoring scenes for **LingBot-World 2** (model name
