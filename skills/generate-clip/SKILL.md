@@ -5,8 +5,8 @@ description: Generate a finished video clip with a Reactor model through Reactor
 
 # Generate a clip
 
-Use the tools of the `reactor` MCP server. If they are missing or ask for sign-in, tell the user to
-connect Reactor and choose **Read and write**. Never ask for an API key in chat.
+Use the tools of Reactor MCP. If they are missing or ask for sign-in, tell the user to connect
+Reactor and choose **Read and write**. Never ask for an API key in chat.
 
 1. **Pick a model.** Use the one the user named. Otherwise call `generation_models` and choose from
    the list. Say which model you chose and why, in one sentence.
@@ -21,11 +21,12 @@ connect Reactor and choose **Read and write**. Never ask for an API key in chat.
 5. **Start it.** Call `generations_create`. The clips start at once, so say the model's hourly price
    from `generation_models` as you start. The price is for each hour that the model runs, not for
    each hour of video. If `generation_models` gives no price, tell the user before you start, and ask
-   if they still want to spend credits. If the user asked for more than one clip, put up to three in
-   one call.
+   if they still want to spend credits. If the user asked for more than one clip, put them in one
+   call, up to the number that `generations_create` permits.
 6. **Get the result.** Call `generations_get` with `wait_seconds` until the clip is done, and give
-   the user the link. Say that it works for a few minutes and that files are kept for 48 hours. Skip
-   this step only if the user says that the clip plays in the chat: you cannot see a card.
+   the user the link. Say how long the link works and how long the files are kept, as the tool
+   says. Skip this step only if the user says that the clip plays in the chat: you cannot see a
+   card.
 
 ## Rules
 
