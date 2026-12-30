@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reactor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
-  "description": "Generate video clips, run and inspect your Reactor deployments, and build apps with Reactor's real-time video and world models.",
+  "description": "Generate video clips, write prompts for any Reactor model, build apps with real-time video and world models, deploy your own models, and run robot policies.",
   "author": {
     "name": "Reactor",
     "url": "https://www.reactor.inc"
@@ -96,7 +96,7 @@
         }
       },
       "publication": {
-        "release_notes": "First release. Sign in to Reactor, generate video clips, list models, read usage, and run and inspect deployments."
+        "release_notes": "Adds skills to write prompts for any Reactor model, to deploy a model and to run robot policies. The Reactor SDK and Helios skills now read the current docs. Removes the skills for two retired models."
       }
     }
   }

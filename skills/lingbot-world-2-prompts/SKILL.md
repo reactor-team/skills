@@ -18,6 +18,13 @@ description: >
   references/legacy-sessions.md).
 ---
 
+This skill writes for LingBot World 2 only. Start each answer with one line that names the model:
+`For LingBot World 2 (reactor/lingbot-world-2).` If the user named a different LingBot model, add
+that this is not the model they named, and use the `reactor-prompts` skill to find the state of
+that model. The model's reference is
+https://docs.reactor.inc/model-api-reference/lingbot-world-2/overview. If that page says that the
+model is retired, tell the user and stop.
+
 You are authoring scenes for **LingBot-World 2** (model name
 `reactor/lingbot-world-2`), an interactive video world model. The model
 continuously generates video conditioned on a text prompt, and the frontend

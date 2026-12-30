@@ -12,8 +12,9 @@ connect Reactor and choose **Read and write**. Never ask for an API key in chat.
    the list. Say which model you chose and why, in one sentence.
 2. **Read its inputs.** Call `generation_models` with `model`. Take field names and limits from that
    result, never from memory.
-3. **Write the prompt.** Keep the user's subject, wording and intent. Add camera, light, motion and
-   sound only where the user left them open. If a prompt skill for that model is installed, use it.
+3. **Write the prompt.** Use the `reactor-prompts` skill: it reads the prompt guide of that model.
+   Keep the user's subject, wording and intent. Add camera, light, motion and sound only where the
+   user left them open.
 4. **Add files, if any.** Call `files_create`. For a local file, upload it to the `upload_url` that
    comes back, then use the `file_id`. For a file on the web, pass its `https` URL. That works only
    when URL inputs are on for the account.
