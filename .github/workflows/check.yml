@@ -1,0 +1,51 @@
+name: Check
+
+# A docs page can move or a model can retire with no change in this repository.
+# Thus the checks also run one time each week, and that run opens an issue when
+# it fails.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Check the skills and the plugin files
+        run: scripts/check.sh
+
+      - name: Check the OpenAI package
+        run: scripts/test-build-openai-zip.sh
+
+  report:
+    needs: check
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The weekly check failed"
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "The weekly run of \`scripts/check.sh\` failed: $RUN_URL. The log says which link or model is wrong. CONTRIBUTING.md says how to fix each one."
+          else
+            gh issue comment --repo "$GITHUB_REPOSITORY" "$number" --body "It failed again: $RUN_URL"
+          fi
