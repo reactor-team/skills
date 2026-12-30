@@ -2,6 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reactor",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "Generate video clips, run and inspect your Reactor deployments, and build apps with Reactor's real-time video and world models.",
   "author": {
     "name": "Reactor",
