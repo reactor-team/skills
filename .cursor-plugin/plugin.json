@@ -1,0 +1,10 @@
+{
+  "name": "reactor",
+  "displayName": "Reactor",
+  "version": "0.1.0",
+  "description": "Generate video clips, run and inspect your Reactor deployments, and build apps with Reactor's real-time video and world models.",
+  "author": { "name": "Reactor" },
+  "license": "Apache-2.0",
+  "keywords": ["reactor", "video", "world models", "mcp"],
+  "logo": "assets/reactor.jpg"
+}

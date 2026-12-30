@@ -34,7 +34,7 @@ codex plugin marketplace add reactor-team/skills
 codex plugin add reactor@reactor
 ```
 
-The plugin has two sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Keep `name`, `version`, `description`, `author`, `homepage`, `repository`, `keywords` and the two server URLs the same in both, and raise `version` in both `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
+The plugin has three sets of files, because the clients read different ones. Claude Code reads `.claude-plugin/` and `.mcp.json`. Codex and other [Agent Plugins](https://agent-plugins.org) clients read `plugin.json` and `mcp.json`. Cursor reads `.cursor-plugin/plugin.json`, `mcp.json` and `skills/`. Keep `name`, `version`, `description`, `author`, `keywords` and the two server URLs the same in all of them, keep `homepage` and `repository` the same where a file has them, and raise `version` in the three `plugin.json` files with each release: Claude Code keeps an installed plugin at its version.
 
 ### ChatGPT plugin package
 
