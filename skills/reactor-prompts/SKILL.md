@@ -14,7 +14,8 @@ about a model from its guide and its schema, never from memory and never from a 
 
 - Use the model that the user named. If the user named none, ask what they want to make: a finished
   clip, a live video to steer, a world to move through, an avatar that talks, or a live edit of a
-  camera. Then choose a model and say why in one sentence.
+  camera. Then choose a model and say why in one sentence. When the user wants a comparison, or
+  the choice is not clear, use the `reactor-models` skill.
 - With Reactor MCP connected, its `models_list` tool gives the models that the account can run.
 - Without it, find the model's folder in the docs. Each model has one at
   `https://docs.reactor.inc/model-api-reference/<folder>/`, and the folder is most often the model's

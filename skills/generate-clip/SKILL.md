@@ -9,7 +9,8 @@ Use the tools of Reactor MCP. If they are missing or ask for sign-in, tell the u
 Reactor and choose **Read and write**. Never ask for an API key in chat.
 
 1. **Pick a model.** Use the one the user named. Otherwise call `generation_models` and choose from
-   the list. Say which model you chose and why, in one sentence.
+   the list. Say which model you chose and why, in one sentence. If the user asks which model is
+   best or what each one costs, use the `reactor-models` skill.
 2. **Read its inputs.** Call `generation_models` with `model`. Take field names and limits from that
    result, never from memory.
 3. **Write the prompt.** Use the `reactor-prompts` skill: it reads the prompt guide of that model.

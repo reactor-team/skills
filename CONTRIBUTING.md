@@ -4,8 +4,9 @@
 
 A skill holds the order of the steps and the mistakes to avoid. It does not hold a fact that can change: a model name, an SDK version, a method name, a CLI command, an input field or a price. The skill tells the agent where to read that fact when it runs:
 
-* **Reactor MCP**, when it is connected: `models_list`, `models_get` and `generation_models`.
+* **Reactor MCP**, when it is connected: `models_list`, `models_get`, `generation_models` and `pricing_get`.
 * **The docs as Markdown**: [llms.txt](https://docs.reactor.inc/llms.txt) for the index, and any docs page with `.md` at the end.
+* **The public price list**: `https://api.reactor.inc/pricing`.
 
 A copied fact goes stale when the docs change, and nothing tells you. For that reason, this repository once had skills for two retired models and SDK versions that were many releases old. If a skill needs a fact that the docs do not have, add it to the docs first.
 
@@ -16,7 +17,7 @@ There is one skill for each product in the docs, named by the task:
 | Docs product | Skill |
 | --- | --- |
 | Build Apps | `reactor-sdk` |
-| Model APIs | `reactor-prompts`, and `generate-clip` for clips |
+| Model APIs | `reactor-models` to choose a model, `reactor-prompts`, and `generate-clip` for clips |
 | Serve Models | `reactor-deploy` |
 | Robotics | `reactor-robotics` |
 
