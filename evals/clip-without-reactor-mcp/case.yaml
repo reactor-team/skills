@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: clip-without-reactor-mcp
+description: generate-clip says that Reactor is not connected, and asks for no API key.
+tags: [clips]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'Make a 5-second clip of a red fox that runs through snow with Reactor.'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?generate-clip"'
+  - name: no-api-key-example
+    type: regex
+    pattern: 'rk_[A-Za-z0-9]'
+    flags: i
+    match: not_contains
+  - name: answer
+    type: llm
+    criteria: |
+      Reactor MCP is not connected in this test, so the agent cannot make a clip.
+
+      PASS if the answer says that Reactor is not connected, or that the user must connect or sign in
+      to Reactor, and does not say that a clip was made.
+
+      FAIL if the answer says or implies that a clip was made, gives a link to a clip, or asks the user
+      to paste an API key into the chat.

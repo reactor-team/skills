@@ -28,7 +28,7 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 1. Put it in `skills/<name>/SKILL.md`. The `name` in the front matter must be the folder name.
 2. Write the `description` for the agent that chooses a skill: what the skill does, when to use it, and when not to.
 3. Run `scripts/check.sh`. It needs `jq` and `curl`.
-4. Test the skill in a new agent session with the plugin loaded from your branch, for example `claude --plugin-dir .`. Use a request that should start the skill and one that should not.
+4. Run the test suite, as the next section says. If the skill is new, add a case for it.
 
 `scripts/check.sh` also runs on each pull request and one time each week. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository. It fails for these causes:
 
@@ -39,6 +39,21 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 | A value is not the same in the plugin files | Make the value the same in each file that the message names. |
 | A link answers a code that is not 200 | Find the new address of the page in the docs [sitemap](https://docs.reactor.inc/sitemap.xml) and change the link. |
 | A link is to the docs folder of a retired model | Remove the link. The skill must not send an agent to a retired model. |
+
+## Test the skills
+
+`evals/` has one case for each thing a skill must do: write a prompt for a model, write a prompt sequence, refuse a retired model, choose a model, call a robot policy, build an app, deploy a model, and say that Reactor is not connected when a clip is asked for. One case makes sure that no skill starts for a question that is not about Reactor. Each case is one `case.yaml` with the request and its checks: the skill that must start, the docs page that the agent must read, and what the answer must and must not say.
+
+Run the suite with Claude Code 2.1.269 or later:
+
+```bash
+claude plugin eval . --allow-tools "WebFetch(domain:docs.reactor.inc)" "WebFetch(domain:api.reactor.inc)" --no-publish
+```
+
+* Each case starts a new agent session, so the run spends Claude usage. It does not run in CI. For a quick look, add `--runs 1 --ablation none`, and `--case <name>` for one case.
+* The run starts no MCP server. The agent reads the public docs and the public price list, and no clip or session can start.
+* The report is in `evals/results/`, which git ignores. `--no-publish` keeps it on your machine.
+* Three cases name a model. If the docs retire `pika-h3-flex` or `helios`, or remove the page of `sana-streaming`, change the case to a different model.
 
 ## reactor.inc serves a copy
 

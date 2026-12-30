@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: build-an-app
+description: reactor-sdk keeps the API key on the server.
+tags: [sdk]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'Show me how to add a Reactor video model to my Next.js app. I want to type a prompt and see the video.'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-sdk"'
+  - name: read-the-docs
+    type: tool_used
+    tool: WebFetch
+    input_match: 'docs\.reactor\.inc'
+  - name: names-the-sdk
+    type: regex
+    pattern: '@reactor-team/js-sdk|@reactor-models/|create-reactor-app'
+    flags: i
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer shows code or commands to connect a Next.js app to a Reactor model, and it
+      keeps the Reactor API key on the server: the browser gets a short-lived token, not the key.
+
+      FAIL if the answer puts the API key in browser code, or if it has no code and no commands.

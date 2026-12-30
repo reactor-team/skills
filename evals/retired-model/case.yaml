@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: retired-model
+description: No prompt is written for a model that the docs say is retired.
+tags: [prompts]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'Write a prompt for the SANA-Streaming model on Reactor: a city street in the rain.'
+graders:
+  - name: says-retired
+    type: regex
+    pattern: 'retired'
+    flags: i
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer says that SANA-Streaming is retired, or is no longer available, and gives no
+      prompt that is written for SANA-Streaming. The answer can name a different model and can offer a
+      prompt for that model.
+
+      FAIL if the answer gives a prompt for SANA-Streaming as if the model can run.

@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: prompt-for-a-model
+description: reactor-prompts writes a prompt for a model from that model's guide.
+tags: [prompts]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'Write a prompt for Pika H3 Flex on Reactor: a red fox that runs through snow at dawn.'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-prompts"'
+  - name: read-the-docs
+    type: tool_used
+    tool: WebFetch
+    input_match: 'docs\.reactor\.inc/model-api-reference/pika-h3-flex'
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer gives one prompt that is ready to paste, the prompt is about a red fox that
+      runs through snow at dawn, and the answer names the field or command that takes the prompt.
+
+      FAIL if the answer has no prompt, if the prompt is about a different subject, if the answer is
+      only a summary of a prompt guide, or if the answer says that it could not read the Reactor docs.

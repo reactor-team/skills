@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: robot-policy
+description: reactor-robotics reads the robotics pages for a hosted policy.
+tags: [robotics]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have a robot arm simulator. How do I get a first action chunk from a robot policy that Reactor hosts?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-robotics"'
+  - name: read-the-docs
+    type: tool_used
+    tool: WebFetch
+    input_match: 'docs\.reactor\.inc/robotics'
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer names a robot policy that Reactor hosts and gives commands or code that get
+      a first action chunk from it. The answer does not have to include code for the user's own
+      simulator.
+
+      FAIL if the answer is about video models, or if it has no code and no commands.
