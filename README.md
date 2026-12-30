@@ -51,6 +51,10 @@ The script writes `dist/reactor-openai-<version>.zip` with `plugin.json`, `skill
 * Each tool name in a review case must be a tool that Reactor MCP has. When a tool changes, change the cases.
 * Do not put a test account, a password or reviewer instructions in the package. You enter those in the portal. The script stops when `plugin.json` has a `test_credentials` or `reviewer_instructions` field, and `scripts/test-build-openai-zip.sh` checks that it does.
 
+### MCP registry
+
+`server.json` describes Reactor MCP for the [MCP registry](https://registry.modelcontextprotocol.io). To publish it, raise `version` in `server.json`, merge the change, then run the **Publish to the MCP registry** workflow on `main`. The registry accepts each version one time, and a published version cannot change. The workflow signs in with the GitHub identity of the run, so there is no key to keep.
+
 ### Reactor MCP only
 
 To add Reactor MCP without the skills, use the command for your client on [Reactor MCP](https://docs.reactor.inc/resources/mcp-server).
