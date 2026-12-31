@@ -1,6 +1,6 @@
 ---
 name: reactor-deploy
-description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; when porting a research model from its project page, paper or inference code to Reactor; when a deploy returns 402/403/409/429; or when reading a deployment's status, logs or usage with the CLI or Reactor MCP. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
+description: Port a research model to Reactor Serve from a paper, project page or inference code. Start here for porting advice, choosing a GPU path, or a combined port and demo request. Also use for reactor.yaml, reactor-runtime model authoring, CLI deployment, status, logs, usage or deployment errors (402/403/409/429). For a client of an already deployed model use reactor-sdk.
 ---
 
 # Deploying a model on Reactor
