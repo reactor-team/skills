@@ -30,7 +30,9 @@ about a model from its guide and its schema, never from memory and never from a 
 ## 2. Read its guide
 
 - With Reactor MCP, call `models_get` with the model. The result has its commands, its quick start
-  and, when the docs have one, its prompt guide.
+  and, when the docs have one, its prompt guide. The result holds only the start of a long guide.
+  For a public model, also read `prompt-guide.md` in the model's docs folder, which is the whole
+  guide.
 - Without it, read `prompt-guide.md` and `schema.md` in the model's docs folder.
 - For a clip, also call `generation_models` with `model` for the input fields and their limits.
 - If the model has no prompt guide, say so. Write from the schema, the overview and the tutorial,
