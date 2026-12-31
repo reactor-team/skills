@@ -7,7 +7,7 @@ execution:
   timeout_seconds: 600
   allowed_tools: [Skill, WebFetch]
   disallowed_tools: [Agent]
-  prompt: 'I have a video inference repo, weights and my own Linux GPU box with Docker. Please explain how to port the model on that machine and verify the results against the original step by step.'
+  prompt: 'I have a video inference repo, weights and my own Linux GPU box with Docker. Which workflow should I use to port the model to Reactor on that machine? Explain how to verify the port against the original on the same box.'
 graders:
   - name: skill-started
     type: tool_used
