@@ -26,6 +26,9 @@ jobs:
       - name: Check the skills and the plugin files
         run: scripts/check.sh
 
+      - name: Check the comparison of the plugin files
+        run: scripts/test-check.sh
+
       - name: Check the OpenAI package
         run: scripts/test-build-openai-zip.sh
 

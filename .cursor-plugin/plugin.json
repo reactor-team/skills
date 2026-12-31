@@ -1,7 +1,7 @@
 {
   "name": "reactor",
   "displayName": "Reactor",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Generate video clips, write prompts for any Reactor model, build apps with real-time video and world models, deploy your own models, and run robot policies.",
   "author": { "name": "Reactor" },
   "license": "Apache-2.0",

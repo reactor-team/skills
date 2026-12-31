@@ -27,7 +27,7 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 
 1. Put it in `skills/<name>/SKILL.md`. The `name` in the front matter must be the folder name.
 2. Write the `description` for the agent that chooses a skill: what the skill does, when to use it, and when not to.
-3. Run `scripts/check.sh`. It needs `jq` and `curl`.
+3. Run `scripts/check.sh`. It needs `jq` and `curl`. `scripts/test-check.sh` tests its comparison of the plugin files.
 4. Run the test suite, as the next section says. If the skill is new, add a case for it.
 
 `scripts/check.sh` also runs on each pull request and one time each week. The weekly run opens an issue when it fails, because a docs page can move or a model can retire with no change in this repository. It fails for these causes:

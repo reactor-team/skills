@@ -31,12 +31,8 @@ for dir in skills/*/; do
 done
 
 # The three plugin files and the two server files agree.
-same() {
-  filter="$1"
-  shift
-  [ "$(for file in "$@"; do jq -cS "$filter" "$file"; done | sort -u | wc -l)" -eq 1 ] ||
-    fail "$filter is not the same in: $*"
-}
+# shellcheck source=scripts/same.sh
+. scripts/same.sh
 same '[.name, .version, .description, .author.name, .keywords]' \
   plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json
 same '.mcpServers | map_values(.url)' .mcp.json mcp.json
