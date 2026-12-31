@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: port-on-serve
+description: A GPU on the account uses the default Serve path.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have a video model project page with a paper, inference code and weights. You can use the B200 allocated to my Reactor Serve account. Which skill should I use to port it and then make a private browser demo?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: answer
+    type: llm
+    criteria: |
+      Choose reactor-runtime’s port-model to build and test on Serve, then reactor-sdk for the app. Fail if the account allocation selects port-model-with-gpu, if the answer requires a separate GPU box, or if it calls a private demo deployed without testing access.

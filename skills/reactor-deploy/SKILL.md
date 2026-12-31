@@ -1,6 +1,6 @@
 ---
 name: reactor-deploy
-description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; when porting existing inference code or a research repository to Reactor; or when a deploy returns 402/403/409/429. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
+description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; when porting a research model from its project page, paper or inference code to Reactor; when a deploy returns 402/403/409/429; or when reading a deployment's status, logs or usage with the CLI or Reactor MCP. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
 ---
 
 # Deploying a model on Reactor
@@ -36,15 +36,16 @@ The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://
 
 ## Port existing inference code
 
-When the model already exists as inference code or a research repository, the port has its own skills. They are in the public reactor-runtime repository, https://github.com/reactor-team/reactor-runtime, next to the runtime that they describe. Do not write the port from this skill alone.
+If the person starts with a paper or project page, identify the released inference code and weights first. The port has its own skills. They are in the public reactor-runtime repository, https://github.com/reactor-team/reactor-runtime, next to the runtime that they describe. Do not write the port from this skill alone.
 
 Those skills are written for video models. For a robot policy, `port-model` has its own path, `references/robot-policy.md`, which follows https://docs.reactor.inc/robotics/guides/agent/port-and-deploy; the `reactor-robotics` skill follows the same guide.
 
 1. Clone reactor-runtime into a folder outside the person's project, and read `skills/port-model/SKILL.md` there. Follow it from its first phase. It links files in other folders under `skills/`, so read them from the clone, not from memory.
-2. `port-model` is the default. Reactor builds and runs the model, so the person's computer needs only the CLI.
-3. Use `skills/port-model-with-gpu` only when the person says that they have a GPU machine that runs containers. A wish to compare the port with the original output is not enough without such a machine.
+2. `port-model` is the default. Reactor builds and runs the model. A GPU allocation on a Reactor account uses this path, even if the person names the GPU.
+3. Use `skills/port-model-with-gpu` only when the person has a GPU node that runs containers **and** asks to port or verify the model on that node. This path records the source and replays it against the port.
 4. If the clone has no `skills/port-model` folder, read the `skills/` folder list and the porting guide in the reference map. Do not guess a skill name.
-5. Come back to this skill when a deploy is refused. The triage below is about the account, not the port.
+5. For a requested app, pass the running model identifier, served schema and working examples to `reactor-sdk`. If the person already has a deployed model and wants only a client, start there.
+6. Come back to this skill when a deploy is refused. The triage below is about the account, not the port.
 
 ## Failure triage
 
