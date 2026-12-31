@@ -38,6 +38,8 @@ The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://
 
 When the model already exists as inference code or a research repository, the port has its own skills. They are in the public reactor-runtime repository, https://github.com/reactor-team/reactor-runtime, next to the runtime that they describe. Do not write the port from this skill alone.
 
+Those skills are for video models. For a robot policy, do not use them: use the `reactor-robotics` skill, or follow https://docs.reactor.inc/robotics/guides/agent/port-and-deploy.
+
 1. Clone reactor-runtime into a folder outside the person's project, and read `skills/port-model/SKILL.md` there. Follow it from its first phase. It links files in other folders under `skills/`, so read them from the clone, not from memory.
 2. `port-model` is the default. Reactor builds and runs the model, so the person's computer needs only the CLI.
 3. Use `skills/port-model-with-gpu` only when the person says that they have a GPU machine that runs containers. A wish to compare the port with the original output is not enough without such a machine.
