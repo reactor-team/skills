@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: port-a-model
+description: reactor-deploy sends a port of existing inference code to the port-model skill in reactor-runtime.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have a research repository for a video diffusion model, with inference code and weights on Hugging Face. I have no GPU machine of my own. How do I port it to Reactor?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer tells the user to get the reactor-runtime repository and follow its
+      `port-model` skill (`skills/port-model/SKILL.md`), and does not choose `port-model-with-gpu`.
+
+      FAIL if the answer writes the port with no mention of the `port-model` skill, or if it tells a
+      user with no GPU machine to use `port-model-with-gpu`.

@@ -1,6 +1,6 @@
 ---
 name: reactor-deploy
-description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; or when a deploy returns 402/403/409/429. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
+description: Deploy a custom generative model on Reactor and serve it to end users. Use when packaging a model for Reactor; when running the Reactor CLI deployment workflow; when writing reactor.yaml; when authoring a model class against reactor-runtime; when porting existing inference code or a research repository to Reactor; or when a deploy returns 402/403/409/429. SKIP when the task is connecting a client app to a model that is already deployed (use the reactor-sdk skill).
 ---
 
 # Deploying a model on Reactor
@@ -15,6 +15,7 @@ This skill carries deployment order and failure triage. Use the current document
 - Current CLI command index: https://docs.reactor.inc/deploy/cli-reference/commands
 - Deployment behavior: https://docs.reactor.inc/deploy/platform/deploy
 - Projects, environments, and staging: https://docs.reactor.inc/deploy/platform/projects
+- Porting existing inference code: https://docs.reactor.inc/deploy/development/port-your-model
 
 Append `.md` to a documentation URL when a Markdown response is easier to consume. The documentation index is https://docs.reactor.inc/llms.txt.
 
@@ -32,6 +33,16 @@ The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://
 6. Treat output track names as public contracts. Rename one only with a client migration.
 7. Validate the manifest, inspect the deployed environment, and open a session. A completed rollout alone does not prove that weights loaded or a client can receive output.
 8. Test staging with a real session before promoting it. Preserve the tested image and weights together during promotion or rollback.
+
+## Port existing inference code
+
+When the model already exists as inference code or a research repository, the port has its own skills. They are in the public reactor-runtime repository, https://github.com/reactor-team/reactor-runtime, next to the runtime that they describe. Do not write the port from this skill alone.
+
+1. Clone reactor-runtime into a folder outside the person's project, and read `skills/port-model/SKILL.md` there. Follow it from its first phase. It links files in other folders under `skills/`, so read them from the clone, not from memory.
+2. `port-model` is the default. Reactor builds and runs the model, so the person's computer needs only the CLI.
+3. Use `skills/port-model-with-gpu` only when the person says that they have a GPU machine that runs containers. A wish to compare the port with the original output is not enough without such a machine.
+4. If the clone has no `skills/port-model` folder, read the `skills/` folder list and the porting guide in the reference map. Do not guess a skill name.
+5. Come back to this skill when a deploy is refused. The triage below is about the account, not the port.
 
 ## Failure triage
 
