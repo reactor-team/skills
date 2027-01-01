@@ -57,7 +57,7 @@ claude plugin eval . --allow-tools "WebFetch(domain:docs.reactor.inc)" "WebFetch
 
 ## reactor.inc serves a copy
 
-`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk` and `reactor-deploy` from the `reactor-webapp` repository. This repository is the source. After a release, refresh both copies in `reactor-webapp` from the same released commit. Check that each file under `public/.well-known/agent-skills/<name>/` matches the source byte for byte.
+`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk` and `reactor-deploy` from the `reactor-webapp` repository. This repository is the source. The weekly check fetches both published files and flags differences from main. If the site is behind, run `pnpm skills:sync <full commit on main>` in the website repo. After a release, refresh both copies in `reactor-webapp` from the same released commit. Check that each file under `public/.well-known/agent-skills/<name>/` matches the source byte for byte.
 
 ## The plugin files
 
