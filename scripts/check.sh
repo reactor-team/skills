@@ -37,6 +37,13 @@ same '[.name, .version, .description, .author.name, .keywords]' \
   plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json
 same '.mcpServers | map_values(.url)' .mcp.json mcp.json
 
+# Drafts and fresh pushes can legitimately be ahead of the deployed website.
+if [ "${GITHUB_EVENT_NAME:-}" = schedule ]; then
+  . scripts/published.sh
+  published reactor-deploy
+  published reactor-sdk
+fi
+
 # Each link in a skill opens. An MCP address refuses a plain request, and an
 # address with <...> in it is a pattern, so those are not requested.
 urls="$(grep -rhoE "https?://[^])[:space:]\"'\`]+" skills | sed -E 's/[.,;:]+$//' | sort -u)"

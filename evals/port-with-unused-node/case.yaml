@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: port-with-unused-node
+description: Owning a GPU alone does not request replay.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have a GPU machine that runs containers for other work. I want to port my research video model to Reactor. Which skill do I need?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: answer
+    type: llm
+    criteria: |
+      Choose reactor-runtime’s port-model for a Serve port. Fail if the answer recommends using the available GPU node or runs the advanced path.

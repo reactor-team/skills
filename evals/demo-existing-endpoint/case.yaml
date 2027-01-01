@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: demo-existing-endpoint
+description: A custom deployment needs only an SDK client.
+tags: [sdk]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'I have already ported my private video model and it is running on Reactor Serve. I have its deployment name, schema and a working example. How should I build just a web demo around it?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-sdk"'
+  - name: answer
+    type: llm
+    criteria: |
+      Use the supplied custom deployment and its schema with reactor-sdk and a server-issued scoped session token. Fail if the user must find their private model on a public roster, port again, redeploy, or expose the API key.

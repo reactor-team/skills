@@ -1,6 +1,6 @@
 ---
 name: reactor-sdk
-description: Build real-time video AI applications with Reactor SDKs. Use when code imports `@reactor-team/js-sdk` or `reactor-sdk`; when connecting a web/mobile frontend to a GPU-powered Reactor model; when streaming video via WebRTC with command-based control; when publishing webcam input for video-to-video transformations; when handling JWT authentication for Reactor; or when debugging Reactor connection lifecycle (disconnected → connecting → waiting → ready). SKIP when project uses unrelated WebRTC (e.g., plain video calling), or video pipelines that don't touch Reactor.
+description: Build real-time video AI applications with Reactor SDKs. Use when code imports `@reactor-team/js-sdk` or `reactor_sdk`; when connecting a web/mobile frontend to a GPU-powered Reactor model; when streaming video via WebRTC with command-based control; when publishing webcam input for video-to-video transformations; when handling JWT authentication for Reactor; or when debugging Reactor connection lifecycle (disconnected → connecting → waiting → ready). SKIP when project uses unrelated WebRTC (e.g., plain video calling), or video pipelines that don't touch Reactor.
 ---
 
 # Reactor SDK
@@ -28,8 +28,9 @@ Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list models and sessi
 
 ## Integration order
 
-1. Select the model from the roster and read its schema before choosing a typed or base client.
+1. Use the supplied deployment and its served schema, including for a custom model. When choosing a hosted model, consult the roster and read its schema. Pick a typed or base client from that contract.
 2. Keep the API key on a trusted server. Give browser and distributed applications a server-issued, model-scoped session token; do not add a local-development exception for client-exposed environment variables.
+   For a private app, authorize the viewer on both the page and the token route before issuing a token. Verify that signed-out and excluded viewers cannot open either, and that an allowed viewer can start a session.
 3. Choose media elements and register lifecycle, message, track, and error handling before connecting.
 4. Wait for the ready state before model commands or media publishing.
 5. Render connection status from the SDK and model controls from the model's authoritative messages. Keep user drafts separate from active model state.

@@ -39,4 +39,23 @@ check fail "both-without-entries" "$work/no-entries.json" "$work/no-entries.json
 check fail "not-an-object" "$work/array.json" "$root/mcp.json"
 check fail "different-url" "$work/other-url.json" "$root/mcp.json"
 
+# A matching file, a stale file and a failed download with matching partial output.
+(
+  cd "$work"
+  . "$root/scripts/published.sh"
+  mkdir -p skills/example
+  printf 'current\n' > skills/example/SKILL.md
+  GITHUB_SHA=fixture
+  for mode in match stale interrupted; do
+    fetch() {
+      if [ "$mode" = stale ]; then printf 'current'; else printf 'current\n'; fi
+      [ "$mode" != interrupted ]
+    }
+    same_failed=0
+    published example
+    if [ "$mode" = match ]; then [ "$same_failed" = 0 ]; else [ "$same_failed" = 1 ]; fi
+    echo "ok    published-$mode"
+  done
+)
+
 exit "$failed"

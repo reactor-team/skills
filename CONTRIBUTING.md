@@ -42,22 +42,22 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 
 ## Test the skills
 
-`evals/` has one case for each thing a skill must do: write a prompt for a model, write a prompt sequence, refuse a retired model, choose a model, call a robot policy, build an app, deploy a model, port a model, and say that Reactor is not connected when a clip is asked for. One case makes sure that no skill starts for a question that is not about Reactor. Each case is one `case.yaml` with the request and its checks: the skill that must start, the docs page that the agent must read, and what the answer must and must not say.
+`evals/` has one case for each thing a skill must do: write a prompt for a model, write a prompt sequence, refuse a retired model, choose a model, call a robot policy, build an app, deploy a model, port a model, and say that Reactor is not connected when a clip is asked for. Porting cases distinguish a Serve allocation, an unused GPU node, a requested local replay with a play page and a client for an existing deployment. One case makes sure that no skill starts for a question that is not about Reactor. Each case is one `case.yaml` with the request and its checks: the skill that must start, the docs page that the agent must read, and what the answer must and must not say.
 
 Run the suite with Claude Code 2.1.269 or later:
 
 ```bash
-claude plugin eval . --allow-tools "WebFetch(domain:docs.reactor.inc)" "WebFetch(domain:api.reactor.inc)" --no-publish
+claude plugin eval . --allow-tools "WebFetch(domain:docs.reactor.inc)" "WebFetch(domain:api.reactor.inc)" "WebFetch(domain:raw.githubusercontent.com)" --no-publish
 ```
 
 * Each case starts a new agent session, so the run spends Claude usage. It does not run in CI. For a quick look, add `--runs 1 --ablation none`, and `--case <name>` for one case.
-* The run starts no MCP server. The agent reads the public docs and the public price list, and no clip or session can start.
+* The run starts no MCP server. The agent reads the public docs, the public runtime guides and the public price list, and no clip or session can start.
 * The report is in `evals/results/`, which git ignores. `--no-publish` keeps it on your machine.
 * Three cases name a model. If the docs retire `pika-h3-flex` or `helios`, or remove the page of `sana-streaming`, change the case to a different model.
 
 ## reactor.inc serves a copy
 
-`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk` and `reactor-deploy` from the `reactor-webapp` repository. This repository is the source. After a change to one of those two skills merges here, copy the `SKILL.md` to `public/.well-known/agent-skills/<name>/` in `reactor-webapp`.
+`https://www.reactor.inc/.well-known/agent-skills/` serves `reactor-sdk` and `reactor-deploy` from the `reactor-webapp` repository. This repository is the source. The weekly check fetches both published files and flags differences from main. If the site is behind, run `pnpm skills:sync <full commit on main>` in the website repo. After a release, refresh both copies in `reactor-webapp` from the same released commit. Check that each file under `public/.well-known/agent-skills/<name>/` matches the source byte for byte.
 
 ## The plugin files
 
