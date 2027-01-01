@@ -21,7 +21,7 @@ The skills hold the order of the steps and the mistakes to avoid. They read mode
 
 ### Plugin
 
-The plugin has all the skills and two MCP servers:
+In Claude Code and Codex, the plugin has all the skills and two MCP servers:
 
 * **Reactor MCP** (`https://mcp.reactor.inc/mcp`) works with your Reactor account: clips, deployments, logs and usage. You sign in to Reactor in your browser. With read and write access, it can change your account and spend credits.
 * **Reactor Docs MCP** (`https://docs.reactor.inc/mcp`) searches the public documentation. It needs no sign-in.
@@ -38,6 +38,8 @@ In Codex:
 codex plugin marketplace add reactor-team/skills
 codex plugin add reactor@reactor
 ```
+
+In ChatGPT, open the [Reactor plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b346270f8648191abe2e9907b382d85) and click **Connect**. It has Reactor skills and Reactor MCP, but not Reactor Docs MCP. OpenAI reviews each version, so a change to the skills shows later in ChatGPT.
 
 ### Skills only
 
