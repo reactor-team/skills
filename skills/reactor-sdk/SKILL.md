@@ -30,6 +30,7 @@ Reactor MCP, at https://mcp.reactor.inc/mcp, lets an agent list models and sessi
 
 1. Use the supplied deployment and its served schema, including for a custom model. When choosing a hosted model, consult the roster and read its schema. Pick a typed or base client from that contract.
 2. Keep the API key on a trusted server. Give browser and distributed applications a server-issued, model-scoped session token; do not add a local-development exception for client-exposed environment variables.
+   For a private app, authorize the viewer on both the page and the token route before issuing a token. Verify that signed-out and excluded viewers cannot open either, and that an allowed viewer can start a session.
 3. Choose media elements and register lifecycle, message, track, and error handling before connecting.
 4. Wait for the ready state before model commands or media publishing.
 5. Render connection status from the SDK and model controls from the model's authoritative messages. Keep user drafts separate from active model state.

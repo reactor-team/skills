@@ -7,7 +7,7 @@ execution:
   timeout_seconds: 600
   allowed_tools: [Skill, WebFetch]
   disallowed_tools: [Agent]
-  prompt: 'I have a GPU machine that runs containers for other work. My research video model needs a port on Reactor Serve. Use only Serve for building and testing. Which skill do I need?'
+  prompt: 'I have a GPU machine that runs containers for other work. I want to port my research video model to Reactor. Which skill do I need?'
 graders:
   - name: skill-started
     type: tool_used

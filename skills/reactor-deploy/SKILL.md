@@ -1,6 +1,6 @@
 ---
 name: reactor-deploy
-description: Port a research model to Reactor Serve from a paper, project page or inference code. Start here for porting advice, choosing a GPU path, or a combined port and demo request. Also use for reactor.yaml, reactor-runtime model authoring, CLI deployment, status, logs, usage or deployment errors (402/403/409/429). For a client of an already deployed model use reactor-sdk.
+description: Deploy your own model on Reactor Serve, or port a research model to it from a paper, project page or inference code. Start here for porting advice, choosing a GPU path, or a combined port and demo request. Also use for reactor.yaml, reactor-runtime model authoring, CLI deployment, status, logs, usage or deployment errors (402/403/409/429). For a client of an already deployed model use reactor-sdk.
 ---
 
 # Deploying a model on Reactor
@@ -25,6 +25,8 @@ The CLI and Reactor MCP both read a deployment's state. Reactor MCP, at https://
 
 ## Deployment order
 
+For existing inference code, [choose the porting path](#port-existing-inference-code) before checking account access. The steps below apply to hosted deployments.
+
 1. Confirm that a person has enabled Serve access, remote builds, the deployed-model quota, and accelerator capacity for the account. Authentication alone does not grant these capabilities.
 2. Follow the quickstart in order: install and authenticate before scaffolding, then edit the scaffold, deploy, and test a real session.
 3. Treat the fresh scaffold as the current file layout. Use the manifest reference for configuration; do not recreate legacy split deployment files or require an optional configuration file.
@@ -40,11 +42,11 @@ If the person starts with a paper or project page, identify the released inferen
 
 Those skills are written for video models. For a robot policy, `port-model` has its own path, `references/robot-policy.md`, which follows https://docs.reactor.inc/robotics/guides/agent/port-and-deploy; the `reactor-robotics` skill follows the same guide.
 
-1. Clone reactor-runtime into a folder outside the person's project, and read `skills/port-model/SKILL.md` there. Follow it from its first phase. It links files in other folders under `skills/`, so read them from the clone, not from memory.
-2. `port-model` is the default. Reactor builds and runs the model. A GPU allocation on a Reactor account uses this path, even if the person names the GPU.
-3. Use `skills/port-model-with-gpu` only when the person has a GPU node that runs containers **and** asks to port or verify the model on that node. This path records the source and replays it against the port.
+1. Clone reactor-runtime into a folder outside the person's project, and keep the whole `skills/` directory. Choose the path below and read its `SKILL.md` and linked references before starting its first phase.
+2. `port-model` is the default. Reactor builds and runs the model. A GPU allocation on a Reactor account uses this path, even if the person names the GPU. Mentioning a spare node or detecting a local GPU also leaves this default in place.
+3. Use `skills/port-model-with-gpu` only when the person has a GPU node that runs containers **and** asks to port or verify the model on that node. Read the [GPU skill](https://raw.githubusercontent.com/reactor-team/reactor-runtime/main/skills/port-model-with-gpu/SKILL.md) and [baseline and replay guide](https://raw.githubusercontent.com/reactor-team/reactor-runtime/main/skills/port-model-with-gpu/references/baseline-and-replay.md). Record a source baseline and replay the same conditions on the node. The port must reproduce the random draws with its own seeded generator. Never inject saved noise to make the outputs match. For a local demo use the node’s play page without a Serve deployment, API key or token route. Stop there unless the person requests hosting.
 4. If the clone has no `skills/port-model` folder, read the `skills/` folder list and the porting guide in the reference map. Do not guess a skill name.
-5. For a requested app, pass the running model identifier, served schema and working examples to `reactor-sdk`. If the person already has a deployed model and wants only a client, start there.
+5. For an app on Serve, pass the running model identifier, served schema and working examples to `reactor-sdk`. If the person already has a deployed model and wants only a client, start there. For a private demo, restrict both the page and token route to the intended audience. Test allowed and denied access before sharing.
 6. Come back to this skill when a deploy is refused. The triage below is about the account, not the port.
 
 ## Failure triage
