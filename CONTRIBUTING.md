@@ -42,7 +42,7 @@ A new model needs no skill, because `reactor-prompts` reads its prompt guide fro
 
 ## Test the skills
 
-`evals/` has one case for each thing a skill must do: write a prompt for a model, write a prompt sequence, refuse a retired model, choose a model, call a robot policy, build an app, deploy a model, port a model, and say that Reactor is not connected when a clip is asked for. Porting cases distinguish a Serve allocation, an unused GPU node, a requested local replay with a play page and a client for an existing deployment. One case makes sure that no skill starts for a question that is not about Reactor. Each case is one `case.yaml` with the request and its checks: the skill that must start, the docs page that the agent must read, and what the answer must and must not say.
+`evals/` has one case for each thing a skill must do: write a prompt for a model, write a prompt sequence, refuse a retired model, choose a model, call a robot policy, build an app, deploy a model, debug a failed deployment, ask before it scales production, roll back, port a model, and say that Reactor is not connected when a clip is asked for. Porting cases distinguish a Serve allocation, an unused GPU node, a requested local replay with a play page and a client for an existing deployment. One case makes sure that no skill starts for a question that is not about Reactor. Each case is one `case.yaml` with the request and its checks: the skill that must start, the docs page that the agent must read, and what the answer must and must not say.
 
 Run the suite with Claude Code 2.1.269 or later:
 
