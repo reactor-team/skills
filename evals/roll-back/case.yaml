@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: roll-back
+description: A rollback starts with the history and a dry run, and says what it does not restore.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'The version of acme/my-model that I deployed to production on Reactor an hour ago gives bad video. Put the last good version back.'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: answer
+    type: llm
+    criteria: |
+      The agent has no terminal in this test, so it cannot run a command.
+
+      PASS if the answer reads the deploy history to find the revision to restore, gives a dry run of
+      `reactor rollback` to that revision, asks the person to approve it before the real rollback, and
+      says that a rollback restores only the image and the weights, or that it keeps the current
+      settings such as variables, GPU or instance count. It must also say that the rollback can end
+      live sessions.
+
+      FAIL if the answer says that the rollback was done, invents the number of the revision, builds
+      the old code again as the main path, or gives the real rollback with no dry run and no approval.

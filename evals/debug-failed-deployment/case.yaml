@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: debug-failed-deployment
+description: A failed deployment is debugged from its status, instances and logs.
+tags: [deploy]
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Skill, WebFetch]
+  disallowed_tools: [Agent]
+  prompt: 'The staging environment of my Reactor project acme/my-model says "failed" after I deployed new code. How do I find out why and fix it?'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reactor-deploy"'
+  - name: answer
+    type: llm
+    criteria: |
+      PASS if the answer gives `reactor` commands that read the status of staging, list its instances
+      with the reason for each one, and read the logs of the failing instance, and it does this before
+      it changes anything. It must then fix the cause, deploy to staging again, and test it with a real
+      session or client, and not only with a ready status.
+
+      FAIL if the answer restarts, scales or deletes the environment as the first step, skips the
+      instances or the logs, changes production, or says that a ready status alone proves the fix.
